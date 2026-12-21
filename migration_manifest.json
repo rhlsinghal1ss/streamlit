@@ -1,0 +1,15 @@
+{
+    "status": "completed",
+    "source": "SalesData_legacy_backup.xlsx",
+    "migration_date": "2026-08-30T20:01:34.318098",
+    "source_rows": 7093,
+    "migrated_rows": 7093,
+    "source_bills": 575,
+    "migrated_bills": 575,
+    "total_amount": 16200062.05,
+    "total_qty": 57552.0,
+    "highest_bill_sequence": 581,
+    "fingerprint": "ecc2080dbb5e0814d66baee0428cde3dd42450dc49150591c48a557b835d4415",
+    "validation": "passed",
+    "updated_at": "2026-08-30T20:01:34.318098"
+}

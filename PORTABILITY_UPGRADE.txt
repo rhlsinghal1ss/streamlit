@@ -1,0 +1,43 @@
+G.R. TRADERS BILLING v31 - PORTABILITY UPGRADE
+
+CHANGES
+- Added paths.py as the central path manager.
+- Removed the hardcoded D:\CAMPA\Billing dependency from billing.py and targets.py.
+- Default data location is now the folder containing billing.py.
+- BILLING_DATA_DIR remains available as an optional explicit data-folder override.
+- PDF engine resource resolution no longer depends on the shell's current directory.
+- Old saved PDF output paths are recovered to the local Printed Bills folder when
+  the old directory is no longer present; valid custom directories are retained.
+- Watermark path now resolves through the central data directory.
+- Updated setup instructions with safe move/copy guidance.
+
+FILES MODIFIED
+- billing.py
+- targets.py
+- print_engine.py
+- README_SETUP.txt
+
+FILE ADDED
+- paths.py
+- PORTABILITY_UPGRADE.txt
+
+FILES LEFT UNCHANGED
+- dashboard.py
+- whatsapp_free.py
+- advanced_reports.py
+- profit_intelligence.py
+- requirements.txt
+
+DATA SAFETY WARNING
+The uploaded source ZIP did not contain the live Excel workbooks or business
+folders. This replacement ZIP contains source files only. Copy your existing
+Master.xlsx, Ledger.xlsx, Targets.xlsx, AuditLog.xlsx, MonthlySales, bill
+sequence, authentication key, WhatsApp templates, backup folders and any other
+business data into the new application folder before the first launch there.
+Do not let the new application initialize empty workbooks in place of your
+live data.
+
+VALIDATION
+All Python source files passed Python bytecode compilation (py_compile).
+A full live Streamlit workflow test was not performed because the supplied ZIP
+contains no live business workbooks and no live application environment.

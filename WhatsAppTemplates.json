@@ -1,0 +1,10 @@
+[
+  {
+    "name": "CSO Balance Reminder",
+    "body": "Hello {name},\n\nYour account balance with G.R. Traders is {balance}.\n\nKindly review and clear the outstanding amount.\n\nThank you,\nG.R. Traders"
+  },
+  {
+    "name": "Payment Received Confirmation",
+    "body": "Namaste {name},\n\nWe have updated your account. Your current outstanding balance is {balance}.\n\nThank you,\nG.R. Traders"
+  }
+]

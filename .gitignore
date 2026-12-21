@@ -1,0 +1,1 @@
+pycache/ *.py[cod] logs/ *.log .env .venv/ venv/ Bills/

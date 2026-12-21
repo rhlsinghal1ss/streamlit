@@ -1,0 +1,53 @@
+v26 - PRINT + LAN FIXES (2026-09-02)
+
+- Print format selection is honored: only the selected Full/Sold Items action is shown after save/reprint.
+- Removed print-tab onafterprint auto-close and all ESC/key handlers.
+- Print document invokes native browser print exactly once.
+- PDF is browser download only; no misleading server-folder save action.
+- Added explicit hashlib import in targets.py.
+- Added LAN/DHCP reservation setup guidance.
+
+G.R. Traders Billing v25 - Print & Targets Fix
+
+1. Removed server-side "Save PDF to Billing Folder" action from post-save/reprint flow.
+2. Kept optional browser PDF download only.
+3. Simplified print controls to two clearly labelled choices:
+   - Print Full Bill
+   - Print Sold Items Only
+4. Full and Sold-Only buttons now actually use different HTML versions.
+5. Removed duplicate browser print invocation. The print dialog is triggered exactly once.
+6. Print tab/window is configured to close after the browser's afterprint event.
+7. No application-level print preview is shown after saving or reprinting.
+8. Added missing `hashlib` import in targets.py.
+9. All Python files pass compileall/AST syntax validation.
+
+v28 — Daily Billing Refresh + Save Performance
+- Added a Daily Billing refresh button. It clears cached reads, resets a stale session save lock, and reruns the page while preserving entered bill widgets.
+- Changed normal bill saving to update only the relevant monthly sales workbook using a staged, verified, atomic replacement. It no longer loads and transactionally rewrites the entire multi-year sales history for each bill.
+- Bill number allocation now uses the existing locked sequence file instead of scanning all monthly sales workbooks on every bill. If the sequence file does not yet exist, the existing initialization path still derives it from sales history.
+- No existing Excel workbook schema or existing sales/ledger records are intentionally migrated or rewritten by this update.
+- Fixed the Targets module's Discount Amount metric: bill-level discounts repeated on each product row are now allocated proportionally to lines, preventing duplicate counting and supporting product/category-filtered targets.
+
+v29 — Free WhatsApp Sharing
+- Added WhatsApp Sharing menu using official wa.me click-to-chat links.
+- Added customizable CSO balance reminder using latest saved ledger balance.
+- Added date-range complete Excel report export (summary, CSO, product, bill and sale-line sheets).
+- Added WhatsApp report-summary sharing and manual group-sharing guidance.
+- No WhatsApp Business account, API token or paid API required; user reviews and sends manually.
+
+v30 — WhatsApp CSO Sync + Template Manager
+- Fixed WhatsApp mobile field synchronization: selecting a different CSO refreshes the number from that CSO's Master Control record.
+- Kept manual number override available for one-off messages; changing CSO resets it to the selected CSO's master number.
+- Added persistent Template Manager: create, update, select, and delete reusable message templates.
+- Added placeholders: {name}, {mobile}, {balance}, {date}, {business_name}.
+- Added rendered message preview before opening WhatsApp.
+- Templates are stored separately in WhatsAppTemplates.json in the configured billing data directory; sales, ledger and master workbooks are not modified.
+
+v31 — Expanded WhatsApp Placeholder Library
+- Added categorized placeholder library with descriptions, example values, code-snippet copy support, and Insert into message controls.
+- Added CSO-level and business-wide daily/month-to-date placeholders for sales, actual profit, profit margin, quantity, bill count, discounts, profit leakage, and collections.
+- Added selected-CSO outstanding aliases and a business-wide outstanding balance calculated as the latest recorded balance per CSO.
+- Added live message preview with actual values in the CSO/business message composer.
+- Added safe substitution: unknown or unavailable data displays as 'Not available' rather than crashing or silently displaying an unresolved placeholder.
+- Actual Profit is taken from the existing saved 'Actual Profit' sales field; no separate profit formula or change to billing calculations was introduced.
+- Templates continue to be stored separately in WhatsAppTemplates.json.
